@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Picture Upload with Preview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        #preview {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        #preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <h2>Upload Profile Picture (with Preview & Local Storage)</h2>
+
+    <input type="file" id="fileInput" accept="image/*">
+
+    <div id="preview">Preview will appear here</div>
+
+    <br>
+    <button id="clearButton">Clear Saved Image</button>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const clearButton = document.getElementById('clearButton');
+        const savedImage = localStorage.getItem("profileImage");
+        if (savedImage) {
+            showImage(savedImage);
+        }
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgData = e.target.result;
+                    showImage(imgData);
+                    localStorage.setItem("profileImage", imgData); // Save in local storage
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        function showImage(src) {
+            preview.innerHTML = `<img src="${src}" alt="Profile Preview">`;
+        }
+        clearButton.addEventListener('click', function () {
+            localStorage.removeItem("profileImage");
+            preview.innerHTML = "Preview will appear here";
+        });
+    </script>
+</body>
+</html>
